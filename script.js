@@ -184,6 +184,18 @@ skal returnere:
 
 ******************************************************************************/
 
+const words = [" thIS", "teXt  ", " nEeds ", "to", "BE", "cleANED   ", " Up"];
+
+function makeSentence(wordArray) {
+  let cleanWords = [];
+  for (let word of wordArray) {
+    cleanWords.push(word.trim().toLowerCase());
+  }
+  console.log(cleanWords.join(" "));
+}
+
+makeSentence(words);
+
 /******************************************************************************
 4.
 
@@ -210,8 +222,17 @@ skal returnere "whao is ohe ptino tf ohis?"
 ******************************************************************************/
 
 function doubleSwap(string, charA, charB) {
-  // Skriv koden for oppgave 4 her
+  string = string.replaceAll(charA, "¤");
+  string = string.replaceAll(charB, charA);
+  string = string.replaceAll("¤", charB);
+  console.log(string);
 }
+
+// For at ikke charA-tegn som er blitt til charB-tegn skal byttes tilbake til charA etter dobbel swapen, endres de til et annet tegn først.
+
+doubleSwap("This is a string", "i", "s");
+doubleSwap("m#ybe #nother #ppro#ch is necess#ry", "#", "a");
+doubleSwap("what is the point of this?", "o", "t");
 
 /******************************************************************************
 5.
